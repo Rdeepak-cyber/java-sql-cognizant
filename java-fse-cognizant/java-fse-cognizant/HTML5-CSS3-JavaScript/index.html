@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script defer src="main.js"></script>
+    <style>
+        /* Embedded/Internal CSS (exercise demo) */
+        /* Sets a gentle page background color (shows inline/internal usage) */
+        body { background-color: #eef3ff; }
+    </style>
+</head>
+<body>
+    <!-- Exercise 1: Create the HTML5 Base Template -->
+    <!-- Header -->
+    <header id="mainHeader">
+        <h1 style="color:red">Local City Council Portal</h1>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#welcome">Home</a>
+        <a href="#events">Events</a>
+        <a href="#news">Bulletin</a>
+        <a href="#registerSection">Register</a>
+        <a href="help.html" target="_blank">Help</a>
+    </nav>
+    <!-- Exercise 2: Navigation and Linking -->
+
+    <!-- Main -->
+    <main id="welcome">
+        <style>
+            /* small internal CSS for welcome banner (exercise requirement) */
+            #welcomeBanner{background:#D8E8FF;padding:14px;border-radius:6px;margin:12px}
+            .highlight{font-weight:700;color:#003EA6}
+        </style>
+
+        <div id="welcomeBanner">
+            <!-- Exercise 3: Welcome Message with Styling and ID/Class -->
+            <h2 class="highlight">Welcome to our Community Portal</h2>
+            <p>Community news, events and registration. <span style="color:red;font-weight:700">Special offer: free entry to first 50 registrants!</span></p>
+        </div>
+    </main>
+
+    <section id="announcements">
+        <h2 id="loader">Updates</h2>
+        <ul id="announcementList"></ul>
+    </section>
+
+    <section id="events">
+        <h2>Upcoming Events</h2>
+        <div class="controls">
+            <input type="text" id="eventSearch" placeholder="Search event by name..." />
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="music">Music</option>
+                <option value="food">Food</option>
+                <option value="art">Art</option>
+                <option value="workshop">Workshop</option>
+            </select>
+        </div>
+        <div id="eventsContainer"></div>
+        <!-- Image gallery (2 rows x 3 columns) -->
+        <!-- Exercise 4: Image Gallery for Community Events -->
+        <div id="galleryWrapper">
+            <table class="gallery-table">
+                <tr>
+                    <td><figure><img src="images/event1.jpg" alt="Music performance" title="Summer Music Fest" class="gallery-img"><figcaption>Summer Music Fest</figcaption></figure></td>
+                    <td><figure><img src="images/event2.jpg" alt="Food stalls" title="Annual Food Fair" class="gallery-img"><figcaption>Annual Food Fair</figcaption></figure></td>
+                    <td><figure><img src="images/event3.jpg" alt="Local art" title="Local Art Expo" class="gallery-img"><figcaption>Local Art Expo</figcaption></figure></td>
+                </tr>
+                <tr>
+                    <td><figure><img src="images/event4.jpg" alt="Workshop" title="Tech Workshop" class="gallery-img"><figcaption>Tech Workshop</figcaption></figure></td>
+                    <td><figure><img src="images/event5.jpg" alt="Volunteer" title="Volunteer Drive" class="gallery-img"><figcaption>Volunteer Drive</figcaption></figure></td>
+                    <td><figure><img src="images/event6.jpg" alt="Gardening" title="Gardening Workshop" class="gallery-img"><figcaption>Gardening Workshop</figcaption></figure></td>
+                </tr>
+            </table>
+            <p class="small">Double-click any image to enlarge.</p>
+        </div>
+    </section>
+
+    <section id="registerSection">
+    <!-- Exercise 5: Event Registration Form -->
+        <h2>Participant Registration</h2>
+        <div class="registration-form">
+            <form id="regForm">
+                <!-- Exercise 6: Event Feedback with Events Handling -->
+                <label>Full Name:</label>
+                <input type="text" name="fullName" required placeholder="Your full name" autofocus />
+
+                <label>Email Address:</label>
+                <input type="email" name="userEmail" required placeholder="you@example.com" />
+
+                <label>Phone:</label>
+                <input type="tel" name="phone" id="phoneField" placeholder="10-digit phone" />
+
+                <label>Date of Attendance:</label>
+                <input type="date" name="attendDate" required />
+
+                <label>Event Type:</label>
+                <select name="eventSelection" id="eventSelect" required onchange="showFee(this)">
+                    <option value="">-- Choose --</option>
+                    <option value="music">Music Fest</option>
+                    <option value="food">Food Fair</option>
+                    <option value="art">Art Expo</option>
+                    <option value="workshop">Tech Workshop</option>
+                </select>
+                <p>Fee: <span id="feeDisplay">Free</span></p>
+
+                <label>Message / Special Requests:</label>
+                <textarea name="message" id="messageBox" rows="3" placeholder="Any requirements..."></textarea>
+                <p>Characters: <span id="charCount">0</span></p>
+
+                <button type="submit" id="registerBtn">Submit Registration</button>
+            </form>
+            <output id="confirmOutput"></output>
+            <p id="formFeedback"></p>
+            <div class="pref-actions">
+                <!-- Exercise 8: Saving User Preferences -->
+                <button id="clearPrefs">Clear Preferences</button>
+                <!-- Exercise 9: Geolocation for Event Mapping -->
+                <button id="findNearby">Find Nearby Events</button>
+                <div id="geoOutput"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="news" class="news-section">
+        <h2>Community Bulletin</h2>
+        <p>Local updates and volunteer opportunities.</p>
+    </section>
+
+    <!-- Video Invite -->
+    <!-- Exercise 7: Video Invite with Media Events -->
+    <section id="videoInvite">
+        <h2>Event Promo</h2>
+        <div class="video-container">
+            <video id="promoVideo" width="320" controls>
+                <source src="media/promo.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <p id="videoMsg"></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- Exercise 10: Debugging with Chrome DevTools -->
+    <footer>
+        <p>&copy; 2026 Local City Council</p>
+    </footer>
+</body>
+</html>

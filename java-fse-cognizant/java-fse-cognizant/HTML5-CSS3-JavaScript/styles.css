@@ -1,0 +1,130 @@
+/* --------------------------------------------- */
+/* CSS3 Exercises - External stylesheet (styles.css) */
+/* --------------------------------------------- */
+
+/* Import Google Font (Exercise 5: Typography) */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+/* ----------------------- */
+/* Basic Resets (Exercise 3)
+	- Universal selector to reset margin/padding */
+/* ----------------------- */
+* { box-sizing: border-box; margin: 0; padding: 0 }
+
+/* ----------------------- */
+/* Body & Typography (Exercise 1 & 5)
+	- External: reusable styles go here */
+/* ----------------------- */
+body {
+	 font-family: 'Roboto', Arial, Helvetica, sans-serif;
+	 background: url('images/bg-fallback.jpg') no-repeat center center fixed, #f4f4f4; /* background image with fallback color (Exercise 4) */
+	 background-size: cover;
+	 color: #333;
+	 line-height: 1.5;
+}
+
+/* ----------------------- */
+/* Header styles (Exercise 3 & 2)
+	- ID selector for banner */
+/* ----------------------- */
+#mainHeader { background: #4364F7; color: #fff; padding: 12px; text-align: center }
+
+/* ----------------------- */
+/* Navigation styles (Exercise 2 & 6)
+	- remove default list bullets and style links */
+/* ----------------------- */
+nav { background: #333; color: #fff; padding: 8px; text-align: center }
+nav a { color: #fff; text-decoration: none; margin: 0 10px; font-weight: 600 }
+nav a:hover { text-decoration: underline }
+
+/* Link pseudo-classes (Exercise 6) */
+a:link { color: #0052D4 }
+a:visited { color: #4B6FB1 }
+a:hover { color: #002C6F }
+a:active { color: #001A40 }
+
+/* ----------------------- */
+/* Headings and grouped selectors (Exercise 3 & 9)
+	- Grouping selector for h3, p */
+/* ----------------------- */
+h2 { color: #0052D4; margin: 18px 0 10px; background: linear-gradient(90deg, rgba(0,82,212,0.1), rgba(0,82,212,0.02)); padding: 6px; border-radius: 4px }
+h3, p { margin: 8px 0 }
+
+/* ----------------------- */
+/* Controls and Events container (Exercise 3 & 8)
+*/
+.controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 12px }
+#eventsContainer { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center }
+
+/* ----------------------- */
+/* Event Card (Exercise 3 & 8)
+	- class selector for event card */
+/* ----------------------- */
+.event-card { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px; width: 220px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.08) }
+
+/* ----------------------- */
+/* Registration form (Exercise 5 & 8)
+*/
+.registration-form { background: #fff; padding: 12px; border: 1px solid #ddd; border-radius: 6px; max-width: 480px; margin: 10px auto }
+form input, form select, form textarea { display: block; width: 100%; padding: 8px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px }
+button { background: #0052D4; color: #fff; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer }
+button:disabled { background: #bbb }
+
+/* ----------------------- */
+/* News / Multi-column (Exercise 9)
+*/
+.news-section { background: #fff; padding: 12px; margin: 12px }
+.news-section p { column-count: 2; column-gap: 30px; column-rule: 1px solid gray }
+
+/* ----------------------- */
+/* Gallery images & table styling (Exercise 4 & 7)
+*/
+.gallery-img { width: 120px; height: 80px; object-fit: cover; border: 2px solid #ccc; border-radius: 4px }
+.gallery-table { margin: 10px auto }
+.gallery-table td { padding: 6px; text-align: center }
+.gallery-img.enlarged { width: 320px; height: 200px }
+.small { font-size: 12px; color: #666 }
+
+/* Table styling for admin tables (Exercise 7)
+*/
+table.admin { width: 100%; border-collapse: collapse; text-align: center }
+table.admin th, table.admin td { border: 1px solid #ddd; padding: 8px }
+table.admin tr:nth-child(even) { background: rgba(0,0,0,0.03) }
+
+/* ----------------------- */
+/* Video container (Exercise 7) */
+.video-container { background: #fff; padding: 12px; border: 1px solid #ddd; border-radius: 6px; max-width: 680px; margin: 12px auto; text-align: center }
+
+/* ----------------------- */
+/* Geolocation output */
+#geoOutput { margin-top: 8px; color: #333 }
+
+/* ----------------------- */
+/* Box model & outline demo (Exercise 8)
+*/
+.event-card { margin: 8px; padding: 12px; border: 1px solid #ddd }
+.registration-form input:focus, .registration-form textarea:focus { outline: 2px solid rgba(0,82,212,0.3) }
+
+/* Visibility demo: keep commented notes for student */
+/* display:none removes element from layout; visibility:hidden hides but keeps space */
+
+/* ----------------------- */
+/* Responsive rules (Exercise 10)
+*/
+@media (max-width: 768px) {
+	 .controls { flex-direction: column; padding: 0 12px }
+	 .event-card { width: 100% }
+	 .registration-form { margin: 12px }
+	 /* stack nav links vertically */
+	 nav a { display: block; margin: 6px 0 }
+}
+
+/* gallery images */
+.gallery-img{width:120px;height:80px;object-fit:cover;border:2px solid #ccc;border-radius:4px}
+.gallery-table{margin:10px auto}
+.gallery-table td{padding:6px;text-align:center}
+.gallery-img.enlarged{width:320px;height:200px}
+.small{font-size:12px;color:#666}
+.video-container{background:#fff;padding:12px;border:1px solid #ddd;border-radius:6px;max-width:680px;margin:12px auto;text-align:center}
+#geoOutput{margin-top:8px;color:#333}
+@media(max-width:768px){.controls{flex-direction:column;padding:0 12px}.event-card{width:100%}.registration-form{margin:12px}}
